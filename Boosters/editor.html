@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Вежливые люди — редактор</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body class="editor">
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">
+        <img src="../logo.png" alt="" class="logo">
+        <span class="brand-text">
+          <span class="site-title">Вежливые люди</span>
+          <span class="site-subtitle">Редактор</span>
+        </span>
+      </a>
+      <a href="../index.html" style="color:#fff;font-size:13px;padding:6px 12px;border:1px solid rgba(255,255,255,.4);border-radius:4px;text-decoration:none;background:linear-gradient(to bottom,rgba(255,255,255,.22),rgba(255,255,255,.06));">← К списку</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel">
+      <h2>Добавить подписчика</h2>
+      <form id="addForm">
+        <div class="form-row">
+          <div>
+            <label for="idInput">ID</label>
+            <input id="idInput" type="number" min="1" required>
+          </div>
+          <div>
+            <label for="nicknameInput">Ник</label>
+            <input id="nicknameInput" type="text" maxlength="60" required>
+          </div>
+          <div>
+            <label for="descInput">Описание <span style="font-weight:normal;text-transform:none;color:#6b7d8e">(необязательно)</span></label>
+            <input id="descInput" type="text" maxlength="300">
+          </div>
+        </div>
+        <div class="toolbar">
+          <button type="submit" class="btn btn-primary">Добавить</button>
+          <span class="hint">Аватар: положите файл в <code>Boosters/avatar/{ID}.png</code> (или .jpg/.webp/.gif).</span>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2>Участники (<span id="count">0</span>)</h2>
+      <ul class="editor-list" id="list"></ul>
+      <div class="toolbar">
+        <button type="button" class="btn btn-primary" id="downloadBtn">Скачать people.js</button>
+        <span class="hint">Положите скачанный файл в корень сайта (рядом с index.html), заменив старый. Затем закоммитьте.</span>
+      </div>
+      <p class="hint" id="status"></p>
+    </section>
+  </main>
+
+  <script src="../people.js"></script>
+  <script src="editor.js"></script>
+</body>
+</html>
